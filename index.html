@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive Graph Algorithm Visualizer - Learn Bellman, Dijkstra, and Bellman-Ford algorithms step by step with visual explanations.">
+    <title>Algorithm Visualizer | Graph Theory Made Visual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+
+<body>
+    <div class="bg-animated"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="8" r="4" fill="currentColor" opacity="0.5" />
+                    <circle cx="24" cy="8" r="4" fill="currentColor" />
+                    <circle cx="8" cy="24" r="4" fill="currentColor" />
+                    <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.5" />
+                    <path d="M12 8H20M8 12V20M24 12V20M12 24H20" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" />
+                </svg>
+                <span>GraphViz</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="https://github.com/romy-dev-hub" target="_blank">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L10 6L15 6.5L11.5 10L12.5 15L8 12.5L3.5 15L4.5 10L1 6.5L6 6L8 1Z" fill="currentColor" />
+            </svg>
+            <span>Interactive Learning Experience</span>
+        </div>
+
+        <h1 class="hero-title">
+            Master <span class="gradient-text">Graph Algorithms</span><br>
+            Step by Step
+        </h1>
+
+        <p class="hero-subtitle">
+            Visualize and understand shortest path algorithms like never before.
+            Watch calculations unfold in real-time with detailed formula breakdowns.
+        </p>
+
+        <div class="hero-actions">
+            <a href="algorithms.html" class="btn btn-primary btn-lg">
+                <span>Get Started</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">
+                <span>Learn More</span>
+            </a>
+        </div>
+
+        <!-- Floating Graph Animation -->
+        <div class="hero-graph" aria-hidden="true">
+            <svg width="400" height="300" viewBox="0 0 400 300"
+                style="position: absolute; bottom: 5%; right: 5%; opacity: 0.3;">
+                <circle cx="100" cy="100" r="20" fill="rgba(99, 102, 241, 0.5)" class="node-float" />
+                <circle cx="200" cy="50" r="20" fill="rgba(139, 92, 246, 0.5)" class="node-float"
+                    style="animation-delay: 0.5s" />
+                <circle cx="300" cy="100" r="20" fill="rgba(99, 102, 241, 0.5)" class="node-float"
+                    style="animation-delay: 1s" />
+                <circle cx="150" cy="200" r="20" fill="rgba(139, 92, 246, 0.5)" class="node-float"
+                    style="animation-delay: 1.5s" />
+                <circle cx="280" cy="200" r="20" fill="rgba(99, 102, 241, 0.5)" class="node-float"
+                    style="animation-delay: 2s" />
+                <path d="M120 100L180 60M220 50L280 90M120 115L140 185M165 205L260 205M295 120L285 180"
+                    stroke="rgba(99, 102, 241, 0.3)" stroke-width="2" stroke-dasharray="5,5" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="text-center mb-4">Why Learn With Us?</h2>
+            <div class="features-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6V12L16 14" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Step-by-Step</h3>
+                    <p class="card-description">
+                        Watch each algorithm execute one step at a time. Understand exactly how decisions are made.
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+                            <path d="M8 7h8M8 11h8M8 15h4" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Formula Display</h3>
+                    <p class="card-description">
+                        See the mathematical formulas in action with real values from your graph.
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Interactive Graphs</h3>
+                    <p class="card-description">
+                        Draw your own graphs with custom weights. Click to add nodes, drag to create edges.
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">7 Algorithms</h3>
+                    <p class="card-description">
+                        Explore Shortest Path, Minimum Spanning Tree, Project Scheduling, and Max Flow algorithms.
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M9 3v18" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Distance Tables</h3>
+                    <p class="card-description">
+                        Track how distances update at each iteration with color-coded tables.
+                    </p>
+                </div>
+
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+                            <path d="M9 12L11 14L15 10" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Path Highlight</h3>
+                    <p class="card-description">
+                        See the final shortest path highlighted on your graph with the total cost.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero" style="min-height: 50vh;">
+        <h2 class="hero-title" style="font-size: 2.5rem;">Ready to Start Learning?</h2>
+        <p class="hero-subtitle">Choose an algorithm and build your first graph</p>
+        <a href="algorithms.html" class="btn btn-primary btn-lg">
+            Choose Algorithm
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem; text-align: center; border-top: 1px solid rgba(99, 102, 241, 0.1);">
+        <p style="color: var(--text-muted); font-size: 0.875rem;">
+            Built with ❤️ by Xiao • Based on courses by Mohand Cherif BOUKALA
+        </p>
+    </footer>
+
+    <style>
+        .node-float {
+            animation: nodeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes nodeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

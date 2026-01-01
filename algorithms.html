@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Choose from Bellman, Dijkstra, or Bellman-Ford algorithms to visualize shortest paths in graphs.">
+    <title>Choose Algorithm | Graph Algorithm Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+
+<body>
+    <div class="bg-animated"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="8" r="4" fill="currentColor" opacity="0.5" />
+                    <circle cx="24" cy="8" r="4" fill="currentColor" />
+                    <circle cx="8" cy="24" r="4" fill="currentColor" />
+                    <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.5" />
+                    <path d="M12 8H20M8 12V20M24 12V20M12 24H20" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" />
+                </svg>
+                <span>GraphViz</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="algorithms.html" style="color: var(--accent-primary);">Algorithms</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="https://github.com/romy-dev-hub" target="_blank">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 120px; padding-bottom: 60px;">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h1>Choose an <span class="text-gradient">Algorithm</span></h1>
+                <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; margin: 1rem auto;">
+                    Select from 7 graph algorithms across 3 categories: Shortest Paths, Project Scheduling,
+                    Minimum Spanning Trees, and Maximum Flow.
+                </p>
+            </div>
+
+            <!-- Shortest Path Algorithms -->
+            <h2 style="margin: 2rem 0 1rem; color: var(--text-secondary); font-size: 1.25rem;">
+                <span style="color: var(--accent-primary);">📍</span> Shortest Path Algorithms
+            </h2>
+
+            <div class="algorithm-grid">
+                <!-- Bellman Algorithm (DAG) -->
+                <div class="card algorithm-card" id="bellman-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">📊</div>
+                        <div>
+                            <h2 class="algorithm-name">Bellman Algorithm</h2>
+                            <span class="algorithm-complexity">O(n²)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        The classic Bellman algorithm for finding shortest paths in <strong>Directed Acyclic Graphs
+                            (DAGs)</strong>.
+                        Uses topological ordering to process nodes in the correct sequence.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        π(y) = min(π(y), π(x) + p(xy))<br>
+                        <small style="color: var(--text-muted);">for all x ∈ Γ⁻(y)</small>
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">DAG Only</span>
+                        <span class="tag">Positive Weights</span>
+                        <span class="tag">Topological Sort</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Level partitioning (N₀, N₁, N₂...)</li>
+                        <li>Topological ordering</li>
+                        <li>Source and sink vertices</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=bellman" class="btn btn-primary" style="width: 100%;">
+                        Visualize Bellman
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Dijkstra's Algorithm -->
+                <div class="card algorithm-card" id="dijkstra-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">🎯</div>
+                        <div>
+                            <h2 class="algorithm-name">Dijkstra's Algorithm</h2>
+                            <span class="algorithm-complexity">O(n²)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        The most famous shortest path algorithm. Works on graphs with <strong>non-negative
+                            weights</strong>
+                        and can handle cycles. Uses a greedy approach with priority queue.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        π(y) = min(π(y), π(x) + p(xy))<br>
+                        <small style="color: var(--text-muted);">Select x with minimum π(x) from unvisited set S</small>
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">Non-negative Weights</span>
+                        <span class="tag">Cycles Allowed</span>
+                        <span class="tag">Greedy</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Priority queue / min-heap</li>
+                        <li>Visited vs unvisited sets</li>
+                        <li>Greedy selection of minimum</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=dijkstra" class="btn btn-primary" style="width: 100%;">
+                        Visualize Dijkstra
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Bellman-Ford Algorithm -->
+                <div class="card algorithm-card" id="bellman-ford-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">🔄</div>
+                        <div>
+                            <h2 class="algorithm-name">Bellman-Ford</h2>
+                            <span class="algorithm-complexity">O(n³)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        The most versatile algorithm that handles <strong>negative edge weights</strong> and
+                        detects negative cycles. Slower but more powerful than Dijkstra.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        d<sub>x</sub><sup>k</sup> = min{d<sub>x</sub><sup>k-1</sup>, min(d<sub>y</sub><sup>k-1</sup> +
+                        p(yx))}<br>
+                        <small style="color: var(--text-muted);">Iterate n-1 times over all edges</small>
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">Negative Weights</span>
+                        <span class="tag">Cycle Detection</span>
+                        <span class="tag">Edge Relaxation</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Edge relaxation (n-1 iterations)</li>
+                        <li>Negative cycle detection</li>
+                        <li>d<sub>x</sub><sup>k</sup> = shortest path with at most k edges</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=bellman-ford" class="btn btn-primary" style="width: 100%;">
+                        Visualize Bellman-Ford
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project Scheduling -->
+            <h2 style="margin: 3rem 0 1rem; color: var(--text-secondary); font-size: 1.25rem;">
+                <span style="color: var(--warning);">📅</span> Project Scheduling
+            </h2>
+
+            <div class="algorithm-grid">
+                <!-- PERT/CPM -->
+                <div class="card algorithm-card" id="pert-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">📅</div>
+                        <div>
+                            <h2 class="algorithm-name">PERT/CPM</h2>
+                            <span class="algorithm-complexity">O(n²)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        Program Evaluation and Review Technique / Critical Path Method. Essential for
+                        <strong>project management</strong> to find the critical path and slack times.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        ES(i) = max{ES(j) + d(j)}<br>
+                        LS(i) = min{LS(k) - d(i)}
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">Scheduling</span>
+                        <span class="tag">Critical Path</span>
+                        <span class="tag">Slack Time</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Earliest/Latest Start Times</li>
+                        <li>Total & Free Slack</li>
+                        <li>Critical Tasks (Zero Slack)</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=pert" class="btn btn-primary" style="width: 100%;">
+                        Visualize PERT/CPM
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Minimum Spanning Trees -->
+            <h2 style="margin: 3rem 0 1rem; color: var(--text-secondary); font-size: 1.25rem;">
+                <span style="color: var(--success);">🌲</span> Minimum Spanning Trees
+            </h2>
+
+            <div class="algorithm-grid">
+                <!-- Kruskal's Algorithm -->
+                <div class="card algorithm-card" id="kruskal-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">🌲</div>
+                        <div>
+                            <h2 class="algorithm-name">Kruskal's Algorithm</h2>
+                            <span class="algorithm-complexity">O(E log E)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        Builds an MST by sorting edges by weight and adding them one by one,
+                        <strong>avoiding cycles</strong>. Perfect for sparse graphs.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        Sort edges by w(u,v)<br>
+                        Add (u,v) if Find(u) ≠ Find(v)
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">MST</span>
+                        <span class="tag">Greedy</span>
+                        <span class="tag">Union-Find</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Edge Sorting</li>
+                        <li>Cycle Detection</li>
+                        <li>Disjoint Sets</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=kruskal" class="btn btn-primary" style="width: 100%;">
+                        Visualize Kruskal
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Prim's Algorithm -->
+                <div class="card algorithm-card" id="prim-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">🌱</div>
+                        <div>
+                            <h2 class="algorithm-name">Prim's Algorithm</h2>
+                            <span class="algorithm-complexity">O(n²)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        Builds an MST by <strong>growing from a starting node</strong>. At each step,
+                        adds the cheapest edge connecting the tree to a new node.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        key[v] = min(key[v], w(u,v))<br>
+                        <small style="color: var(--text-muted);">for v adjacent to u</small>
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">MST</span>
+                        <span class="tag">Greedy</span>
+                        <span class="tag">Dense Graphs</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Priority Queue</li>
+                        <li>Tree Growth</li>
+                        <li>Key/Priority Update</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=prim" class="btn btn-primary" style="width: 100%;">
+                        Visualize Prim
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Maximum Flow -->
+            <h2 style="margin: 3rem 0 1rem; color: var(--text-secondary); font-size: 1.25rem;">
+                <span style="color: var(--info);">🌊</span> Maximum Flow
+            </h2>
+
+            <div class="algorithm-grid">
+                <!-- Ford-Fulkerson -->
+                <div class="card algorithm-card" id="ford-fulkerson-card">
+                    <div class="algorithm-header">
+                        <div class="algorithm-icon">🌊</div>
+                        <div>
+                            <h2 class="algorithm-name">Ford-Fulkerson</h2>
+                            <span class="algorithm-complexity">O(f*E)</span>
+                        </div>
+                    </div>
+
+                    <p class="card-description">
+                        Finds the <strong>maximum flow</strong> in a network from a source to a sink.
+                        Iteratively finds augmenting paths in the residual graph.
+                    </p>
+
+                    <div class="algorithm-formula">
+                        f(u,v) += min_residual_cap<br>
+                        <small style="color: var(--text-muted);">along augmenting path s→t</small>
+                    </div>
+
+                    <div class="algorithm-tags">
+                        <span class="tag">Max Flow</span>
+                        <span class="tag">Min Cut</span>
+                        <span class="tag">Residual Graph</span>
+                    </div>
+
+                    <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem;">Key Concepts:</h4>
+                    <ul
+                        style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1.25rem; margin-bottom: 1.5rem;">
+                        <li>Augmenting Paths</li>
+                        <li>Residual Graph</li>
+                        <li>Max-Flow Min-Cut Theorem</li>
+                    </ul>
+
+                    <a href="visualizer.html?algorithm=ford-fulkerson" class="btn btn-primary" style="width: 100%;">
+                        Visualize Ford-Fulkerson
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="card mt-4" style="overflow-x: auto;">
+                <h3 style="margin-bottom: 1.5rem;">Algorithm Comparison</h3>
+                <table class="distance-table" style="min-width: 600px;">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Bellman</th>
+                            <th>Dijkstra</th>
+                            <th>Bellman-Ford</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Graph Type</strong></td>
+                            <td>DAG only</td>
+                            <td>Any graph</td>
+                            <td>Any graph</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Negative Weights</strong></td>
+                            <td style="color: var(--error);">✗ No</td>
+                            <td style="color: var(--error);">✗ No</td>
+                            <td style="color: var(--success);">✓ Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cycles</strong></td>
+                            <td style="color: var(--error);">✗ None allowed</td>
+                            <td style="color: var(--success);">✓ Non-absorbing</td>
+                            <td style="color: var(--success);">✓ Detects absorbing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Complexity</strong></td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                            <td>O(n³)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best For</strong></td>
+                            <td>Project scheduling</td>
+                            <td>Road networks</td>
+                            <td>Currency exchange</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem; text-align: center; border-top: 1px solid rgba(99, 102, 241, 0.1); margin-top: 2rem;">
+        <p style="color: var(--text-muted); font-size: 0.875rem;">
+            Built with ❤️ by Xiao • Based on courses by Mohand Cherif BOUKALA
+        </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
